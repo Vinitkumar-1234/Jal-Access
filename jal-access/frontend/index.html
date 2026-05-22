@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jal Access | Rural Water Management</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="page" id="landingPage">
+    <header class="topbar">
+      <div class="brand">Jal Access</div>
+      <nav>
+        <button class="nav-button" onclick="showSection('hero')">Home</button>
+        <button class="nav-button" onclick="showSection('features')">Features</button>
+        <button class="nav-button" onclick="showSection('contact')">Contact</button>
+        <button class="primary-button" onclick="goToLogin()">Login</button>
+      </nav>
+    </header>
+
+    <section class="hero" id="hero">
+      <div class="hero-copy">
+        <h1>Smart irrigation and tubewell access management.</h1>
+        <p>Jal Access brings transparent scheduling, role-based permission controls, and fair water distribution to rural communities.</p>
+        <div class="hero-actions">
+          <button class="primary-button" onclick="goToLogin()">Start Free Demo</button>
+          <button class="secondary-button" onclick="showSection('features')">Explore Features</button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card">Farmers</div>
+        <div class="hero-card">Owners</div>
+        <div class="hero-card">Admins</div>
+      </div>
+    </section>
+
+    <section class="content-block" id="features">
+      <h2>Designed for every water stakeholder</h2>
+      <div class="card-grid">
+        <article class="feature-card">
+          <h3>Transparent access</h3>
+          <p>Track usage, approve requests, and eliminate manual conflicts with clear scheduling and audit logs.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Role-based control</h3>
+          <p>Admin, owner, and farmer portals separate responsibilities and help communities manage fairness at scale.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Billing & disputes</h3>
+          <p>Generate monthly bills, track payments, and resolve disputes without paper records or mistrust.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="split-block">
+      <div>
+        <h2>Problem</h2>
+        <p>Rural water distribution is often unfair, manual, and opaque. Farmers miss schedules, owners struggle with maintenance, and disputes grow rapidly.</p>
+      </div>
+      <div>
+        <h2>Solution</h2>
+        <p>Jal Access centralizes scheduling, usage monitoring, and payments to give every stakeholder confidence in irrigation access.</p>
+      </div>
+    </section>
+
+    <section class="testimonial" id="contact">
+      <h2>Ready to improve water access?</h2>
+      <p>Login to the portal and manage tubewell schedules, farmer access, payments, and analytics from one modern dashboard.</p>
+      <button class="primary-button" onclick="goToLogin()">Login to Dashboard</button>
+    </section>
+  </div>
+
+  <div class="page hidden" id="loginPage">
+    <div class="auth-panel">
+      <h2>Welcome back to Jal Access</h2>
+      <p>Sign in to manage schedules, payments, and usage insights.</p>
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <label>Email</label>
+        <input type="email" name="email" required placeholder="admin@example.com" />
+        <label>Password</label>
+        <input type="password" name="password" required placeholder="••••••••" />
+        <button class="primary-button" type="submit">Login</button>
+      </form>
+      <button class="secondary-button" onclick="showLanding()">Return to landing</button>
+      <p class="note">Use demo credentials from README or connect to your Jal Access API.</p>
+    </div>
+  </div>
+
+  <div class="page hidden" id="dashboardPage">
+    <aside class="sidebar">
+      <div class="brand sidebar-brand">Jal Access</div>
+      <nav>
+        <button onclick="showDashboardTab('overview')">Overview</button>
+        <button onclick="showDashboardTab('reports')">Reports</button>
+        <button onclick="showDashboardTab('schedule')">Schedule</button>
+        <button onclick="showDashboardTab('usage')">Usage</button>
+        <button onclick="logout()" class="danger-button">Logout</button>
+      </nav>
+    </aside>
+    <main class="dashboard-main">
+      <header class="dashboard-header">
+        <div>
+          <h1>Dashboard</h1>
+          <p id="welcomeText">Your water management portal</p>
+        </div>
+      </header>
+
+      <section class="dashboard-content" id="overviewTab">
+        <div class="kpi-grid">
+          <div class="kpi-card"><span>Total Farmers</span><strong id="kpiFarmers">0</strong></div>
+          <div class="kpi-card"><span>Active Schedules</span><strong id="kpiSchedules">0</strong></div>
+          <div class="kpi-card"><span>Water Consumed</span><strong id="kpiWater">0 L</strong></div>
+          <div class="kpi-card"><span>Revenue Collected</span><strong id="kpiRevenue">₹0</strong></div>
+        </div>
+        <div class="dashboard-grid">
+          <div class="panel card">
+            <h2>Pending Approvals</h2>
+            <div id="pendingList" class="table-scroll"></div>
+          </div>
+          <div class="panel card">
+            <h2>Latest Farmer Summary</h2>
+            <canvas id="farmerChart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <section class="dashboard-content hidden" id="reportsTab">
+        <div class="panel card">
+          <h2>Daily Usage Report</h2>
+          <canvas id="dailyChart"></canvas>
+        </div>
+        <div class="panel card report-table">
+          <h2>Payment Summary</h2>
+          <div id="paymentSummary"></div>
+        </div>
+      </section>
+
+      <section class="dashboard-content hidden" id="scheduleTab">
+        <div class="panel card">
+          <h2>Schedule Calendar</h2>
+          <p>Manage slots and avoid overlaps using backend protected APIs.</p>
+          <div id="schedulePreview" class="table-scroll"></div>
+        </div>
+      </section>
+
+      <section class="dashboard-content hidden" id="usageTab">
+        <div class="panel card">
+          <h2>Usage Monitor</h2>
+          <div id="usagePreview" class="table-scroll"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>
